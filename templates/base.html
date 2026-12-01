@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}CampusDesk{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="layout"><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">C</span><span>CampusDesk<small>COLLEGE MANAGEMENT</small></span></a><div class="nav-label">WORKSPACE</div><nav>
+<a href="{{ url_for('dashboard') }}" class="{% if request.endpoint=='dashboard' %}active{% endif %}">▦ <span>Dashboard</span></a>
+<a href="{{ url_for('students') }}" class="{% if request.endpoint=='students' %}active{% endif %}">♙ <span>Students</span></a>
+<a href="{{ url_for('faculty') }}" class="{% if request.endpoint=='faculty' %}active{% endif %}">♧ <span>Faculty</span></a>
+<a href="{{ url_for('courses') }}" class="{% if request.endpoint=='courses' %}active{% endif %}">▤ <span>Courses</span></a>
+<a href="{{ url_for('attendance') }}" class="{% if request.endpoint=='attendance' %}active{% endif %}">◷ <span>Attendance</span></a>
+<a href="{{ url_for('fees') }}" class="{% if request.endpoint=='fees' %}active{% endif %}">₹ <span>Fee management</span></a></nav><div class="sidebar-bottom"><div class="avatar">A</div><div class="user-meta">{{ session.user }}<small>Administrator</small></div><a class="logout" href="{{ url_for('logout') }}">↗</a></div></aside>
+<main class="main"><header class="topbar"><span>Academic administration</span><span class="top-user"><span class="online"></span> System online</span></header><section class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}</section></main></div></body></html>
